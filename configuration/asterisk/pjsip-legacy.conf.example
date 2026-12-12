@@ -1,0 +1,92 @@
+; ==========================================
+; Legacy PBX to Teams Phone Migration Lab
+; Asterisk PJSIP Configuration
+; ==========================================
+
+[transport-udp]
+type=transport
+protocol=udp
+bind=0.0.0.0:5060
+external_signaling_address=203.0.113.20
+external_media_address=203.0.113.20
+local_net=10.50.0.0/16
+
+; ==========================================
+; Shared Endpoint Configuration
+; ==========================================
+
+[endpoint-template](!)
+type=endpoint
+transport=transport-udp
+context=internal
+disallow=all
+allow=alaw
+allow=ulaw
+direct_media=no
+rtp_symmetric=yes
+force_rport=yes
+rewrite_contact=yes
+
+; ==========================================
+; Claudia Native - Extension 101
+; ==========================================
+
+[101](endpoint-template)
+auth=auth101
+aors=101
+callerid=Claudia Native <101>
+
+[auth101]
+type=auth
+auth_type=userpass
+username=101
+password=REPLACE_WITH_SIP_PASSWORD
+
+[101]
+type=aor
+max_contacts=1
+remove_existing=yes
+qualify_frequency=30
+
+; ==========================================
+; Terry Forman - Extension 102
+; ==========================================
+
+[102](endpoint-template)
+auth=auth102
+aors=102
+callerid=Terry Forman <102>
+
+[auth102]
+type=auth
+auth_type=userpass
+username=102
+password=REPLACE_WITH_SIP_PASSWORD
+
+[102]
+type=aor
+max_contacts=1
+remove_existing=yes
+qualify_frequency=30
+
+; ==========================================
+; Ray D. Only - Extension 103
+; ==========================================
+
+[103](endpoint-template)
+auth=auth103
+aors=103
+callerid=Ray D. Only <103>
+
+[auth103]
+type=auth
+auth_type=userpass
+username=103
+password=REPLACE_WITH_SIP_PASSWORD
+
+[103]
+type=aor
+max_contacts=1
+remove_existing=yes
+qualify_frequency=30
+

@@ -1,0 +1,7 @@
+location          = "germanywestcentral"
+project_name      = "pbx-migration"
+environment       = "lab"
+vm_size           = "Standard_B2s"
+admin_username    = "azureadmin"
+ssh_public_key    = "REPLACE_WITH_YOUR_SSH_PUBLIC_KEY"
+allowed_source_ip = "203.0.113.10/32"

@@ -1,0 +1,44 @@
+
+# Terraform working directory
+**/.terraform/*
+
+# Terraform state files
+*.tfstate
+*.tfstate.*
+
+# Local variable files
+*.tfvars
+*.tfvars.json
+
+# Terraform plan files
+*.tfplan
+
+# Crash logs
+crash.log
+crash.*.log
+
+# Private keys and secrets
+*.pem
+*.key
+.env
+.env.*
+
+# Local configuration
+.vscode/
+
+# Certificates and keystores
+*.pfx
+*.p12
+*.csr
+*.crt
+
+# Raw configuration exports and backups
+*.ini
+*.bak
+*.backup
+*.pre-*
+*.log
+
+# Private working files
+private/
+exports/

@@ -1,0 +1,37 @@
+; ==========================================
+; Legacy PBX to Teams Phone Migration Lab
+; Internal Dialplan
+; ==========================================
+
+[general]
+static=yes
+writeprotect=yes
+
+[internal]
+
+; Claudia Native - Migrated to Microsoft Teams
+exten => 101,1,NoOp(Routing Claudia to Microsoft Teams)
+ same => n,Set(CALLERID(num)=+12025550103)
+ same => n,Dial(PJSIP/+12025550101@sbc-trunk,30)
+ same => n,Hangup()
+
+; Terry Forman - Migrated to Microsoft Teams
+exten => 102,1,NoOp(Routing Terry to Microsoft Teams)
+ same => n,Set(CALLERID(num)=+12025550103)
+ same => n,Dial(PJSIP/102@sbc-trunk,30)
+ same => n,Hangup()
+
+; Ray D. Only
+exten => 103,1,Dial(PJSIP/103,30)
+ same => n,Hangup()
+; ==========================================
+; Incoming Calls from AudioCodes SBC
+; ==========================================
+
+[from-sbc]
+exten => 103,1,NoOp(Incoming call from SBC to Ray)
+ same => n,Dial(PJSIP/103,30)
+ same => n,Hangup()
+exten => +12025550103,1,NoOp(Incoming Teams call to Ray)
+ same => n,Goto(103,1)
+

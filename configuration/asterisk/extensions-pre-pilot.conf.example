@@ -1,0 +1,33 @@
+; ==========================================
+; Legacy PBX to Teams Phone Migration Lab
+; Internal Dialplan
+; ==========================================
+
+[general]
+static=yes
+writeprotect=yes
+
+[internal]
+
+; Claudia Native
+exten => 101,1,Dial(PJSIP/101,30)
+ same => n,Hangup()
+
+; Terry Forman
+exten => 102,1,Dial(PJSIP/102,30)
+ same => n,Hangup()
+
+; Ray D. Only
+exten => 103,1,Dial(PJSIP/103,30)
+ same => n,Hangup()
+; ==========================================
+; Incoming Calls from AudioCodes SBC
+; ==========================================
+
+[from-sbc]
+exten => 103,1,NoOp(Incoming call from SBC to Ray)
+ same => n,Dial(PJSIP/103,30)
+ same => n,Hangup()
+exten => +12025550103,1,NoOp(Incoming Teams call to Ray)
+ same => n,Goto(103,1)
+
